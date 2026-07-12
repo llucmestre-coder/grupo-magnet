@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reformas de Baño | Reformas Grupo Magnet</title>
+  <meta name="description" content="Reformas de baño en Barcelona, Gavà y Valencia. Diseño funcional y elegante, materiales de calidad y plazos garantizados. Presupuesto gratuito.">
+  <link rel="canonical" href="https://reformasgrupomagnet.com/servicios/banos.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/animations.css">
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://unpkg.com/lenis@1.3.3/dist/lenis.min.js" defer></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     1. NAVEGACIÓN
+     ═══════════════════════════════════════════════════════════ -->
+<nav class="site-nav" aria-label="Navegación principal">
+  <div class="container">
+    <div class="nav-inner">
+
+      <a href="../index.html" class="nav-logo" aria-label="Grupo Magnet — inicio">
+        <img src="../assets/logo-grupo-magnet.png" width="500" height="500" alt="" class="logo-img">
+        <div class="nav-logo-text">
+          Grupo Magnet
+          <span>Servicio 360°</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html">Inicio</a></li>
+        <li class="nav-item-dropdown">
+          <a href="../index.html#servicios" class="active">Servicios <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></a>
+          <ul class="nav-dropdown" role="list">
+            <li><a href="reformas-integrales.html">Reformas integrales</a></li>
+            <li><a href="banos.html">Reformas de ba&ntilde;o</a></li>
+            <li><a href="cocinas.html">Reformas de cocina</a></li>
+            <li><a href="oficinas.html">Oficinas y locales</a></li>
+          </ul>
+        </li>
+        <li><a href="../galeria.html">Galería</a></li>
+        <li><a href="../nosotros.html">Nosotros</a></li>
+        <li><a href="../contacto.html">Contacto</a></li>
+      </ul>
+
+      <a href="../contacto.html" class="btn btn-primary nav-cta">Pide presupuesto</a>
+
+      <button class="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu" role="dialog" aria-label="Menú móvil">
+  <a href="../index.html">Inicio</a>
+  <a href="../index.html#servicios" class="active">Servicios</a>
+  <div class="mobile-submenu">
+    <a href="reformas-integrales.html">Reformas integrales</a>
+    <a href="banos.html">Ba&ntilde;os</a>
+    <a href="cocinas.html">Cocinas</a>
+    <a href="oficinas.html">Oficinas y locales</a>
+  </div>
+  <a href="../galeria.html">Galería</a>
+  <a href="../nosotros.html">Nosotros</a>
+  <a href="../contacto.html">Contacto</a>
+  <a href="../contacto.html" class="btn btn-primary">Pide presupuesto</a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     2. HERO SECUNDARIO
+     ═══════════════════════════════════════════════════════════ -->
+<section id="hero" class="hero page-hero" aria-label="Reformas de baño">
+
+  <div class="hero-bg">
+    <!-- FOTO REAL PENDENT: Baño moderno reformado con acabados premium -->
+    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1920&auto=format&fit=crop&q=85" fetchpriority="high" width="1920" height="1280" alt="Baño moderno reformado con acabados premium">
+  </div>
+
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-content container">
+    <p class="hero-location-badge hero-animate">Servicios · Baños</p>
+    <h1 class="hero-title hero-animate">Reformas de Baño</h1>
+    <p class="hero-subtitle hero-animate">Funcionalidad y elegancia en el espacio más íntimo de tu casa.</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     3. DESCRIPCIÓN DEL SERVICIO
+     ═══════════════════════════════════════════════════════════ -->
+<section class="about-section" aria-label="Descripción del servicio">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-image reveal">
+        <!-- FOTO REAL PENDENT: Baño reformado de estilo nórdico con mármol blanco -->
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&auto=format&fit=crop&q=85" width="800" height="533" alt="Baño reformado de estilo nórdico con mármol blanco" loading="lazy">
+      </div>
+
+      <div class="about-content reveal">
+        <span class="section-label">El servicio</span>
+        <h2 class="section-title">
+          Tu baño, rediseñado de arriba abajo
+        </h2>
+        <p class="about-text">
+          Rediseñamos cada baño para combinar funcionalidad y elegancia. De la fontanería y el alicatado a la iluminación y los sanitarios: nos encargamos de todo para que solo tengas que preocuparte de disfrutar del resultado.
+        </p>
+        <p class="about-text">
+          Trabajamos con materiales de primera calidad — porcelánico, mármol, microcemento — y diseñamos cada detalle adaptado a tu estilo de vida: duchas de obra, mamparas de cristal, muebles a medida y griferías de diseño.
+        </p>
+
+        <ul class="about-features" role="list">
+          <li class="about-feature">
+            <div class="feature-check" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>Cambio de bañera por ducha de obra</span>
+          </li>
+          <li class="about-feature">
+            <div class="feature-check" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>Fontanería y electricidad renovadas</span>
+          </li>
+          <li class="about-feature">
+            <div class="feature-check" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>Muebles y sanitarios a medida</span>
+          </li>
+          <li class="about-feature">
+            <div class="feature-check" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>Acabados en 2-3 semanas, garantizados por escrito</span>
+          </li>
+        </ul>
+
+        <a href="../contacto.html" class="btn btn-primary">
+          Pide presupuesto gratuito
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODUL PROPI DEL SERVEI
+          ═══════════════════════════════════════════════════════════ -->
+<section class="feature-strip" aria-label="Materiales">
+  <div class="container">
+
+    <header class="section-header">
+      <span class="section-label">Materiales</span>
+      <h2 class="section-title">Acabados que marcan la diferencia</h2>
+    </header>
+
+    <div class="feature-strip-grid reveal-group">
+
+      <div class="feature-strip-item reveal">
+        <h3>Porcelánico</h3>
+        <p>Gran formato, juntas mínimas y mantenimiento cero. El estándar de los baños actuales, en decenas de acabados.</p>
+      </div>
+      <div class="feature-strip-item reveal">
+        <h3>Mármol</h3>
+        <p>Elegancia natural para lavabos y revestimientos que no pasan de moda. Cada pieza es única.</p>
+      </div>
+      <div class="feature-strip-item reveal">
+        <h3>Microcemento</h3>
+        <p>Continuidad total sin juntas: paredes, suelo y ducha en una sola superficie. Moderno y muy resistente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     4. GALERÍA DE BAÑOS
+     ═══════════════════════════════════════════════════════════ -->
+<section class="gallery-section" aria-label="Galería de baños">
+  <div class="container">
+
+    <header class="section-header">
+      <span class="section-label">Trabajos reales</span>
+      <h2 class="section-title">Baños que hemos transformado</h2>
+      <p class="section-subtitle reveal">Haz clic en cualquier foto para verla en grande</p>
+    </header>
+
+    <div class="photo-gallery reveal-group" role="list" aria-label="Galería de baños">
+
+      <div class="gallery-item" role="listitem" data-caption="Baño estilo nórdico con mármol blanco" tabindex="0">
+        <div class="gallery-item-overlay" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+        </div>
+        <!-- FOTO REAL PENDENT: Baño estilo nórdico con mármol blanco -->
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&auto=format&fit=crop&q=80" width="800" height="533" alt="Baño estilo nórdico con mármol blanco" loading="lazy">
+      </div>
+
+      <div class="gallery-item" role="listitem" data-caption="Baño de diseño en negro y oro" tabindex="0">
+        <div class="gallery-item-overlay" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+        </div>
+        <!-- FOTO REAL PENDENT: Baño de diseño en negro y oro con ducha de cristal -->
+        <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800&auto=format&fit=crop&q=80" width="800" height="533" alt="Baño de diseño en negro y oro con ducha de cristal" loading="lazy">
+      </div>
+
+      <div class="gallery-item" role="listitem" data-caption="Baño moderno con lavabo doble" tabindex="0">
+        <div class="gallery-item-overlay" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+        </div>
+        <!-- FOTO REAL PENDENT: Baño moderno con lavabo doble y acabados claros -->
+        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&auto=format&fit=crop&q=80" width="800" height="533" alt="Baño moderno con lavabo doble y acabados claros" loading="lazy">
+      </div>
+
+      <div class="gallery-item" role="listitem" data-caption="Baño con ducha de obra y mampara de cristal" tabindex="0">
+        <div class="gallery-item-overlay" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+        </div>
+        <!-- FOTO REAL PENDENT: Baño con ducha de obra y mampara de cristal -->
+        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&auto=format&fit=crop&q=80" width="800" height="533" alt="Baño con ducha de obra y mampara de cristal" loading="lazy">
+      </div>
+
+      <div class="gallery-item" role="listitem" data-caption="Baño con alicatado porcelánico" tabindex="0">
+        <div class="gallery-item-overlay" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+        </div>
+        <!-- FOTO REAL PENDENT: Baño reformado con alicatado porcelánico -->
+        <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&auto=format&fit=crop&q=80" width="800" height="533" alt="Baño reformado con alicatado porcelánico" loading="lazy">
+      </div>
+
+      <div class="gallery-item" role="listitem" data-caption="Baño antes de la reforma" tabindex="0">
+        <div class="gallery-item-overlay" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+        </div>
+        <!-- FOTO REAL PENDENT: Baño antiguo antes de la reforma -->
+        <img src="https://images.unsplash.com/photo-1620626011761-996317702519?w=800&auto=format&fit=crop&q=80" width="800" height="533" alt="Baño antiguo antes de la reforma" loading="lazy">
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos" id="lightbox">
+  <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+  <button class="lightbox-prev" aria-label="Foto anterior">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+  <div class="lightbox-content">
+    <img class="lightbox-img" src="" alt="">
+  </div>
+  <button class="lightbox-next" aria-label="Foto siguiente">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </button>
+  <p class="lightbox-caption" aria-live="polite"></p>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     OTROS SERVICIOS
+     ═══════════════════════════════════════════════════════════ -->
+<section class="other-services" aria-label="Otros servicios">
+  <div class="container">
+    <p class="other-services-label">También hacemos</p>
+    <div class="other-services-links">
+      <a href="reformas-integrales.html">Reformas integrales</a>
+      <a href="cocinas.html">Reformas de cocina</a>
+      <a href="oficinas.html">Oficinas y locales</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     5. CTA FINAL → CONTACTO
+     ═══════════════════════════════════════════════════════════ -->
+<section class="cta-band" aria-label="Pide presupuesto">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label">¿Empezamos?</span>
+      <h2 class="section-title">Tu nuevo baño, en pocas semanas</h2>
+      <p class="section-subtitle reveal">Pídenos un presupuesto gratuito. Respondemos en menos de 24 horas.</p>
+    </header>
+    <a href="../contacto.html" class="btn btn-primary">
+      Pide presupuesto gratuito
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     6. FOOTER
+     ═══════════════════════════════════════════════════════════ -->
+<footer class="site-footer" aria-label="Pie de página">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Marca -->
+      <div>
+        <div class="footer-logo-img">
+          <img src="../assets/logo-grupo-magnet.png" width="500" height="500" alt="" class="logo-img footer-logo">
+          <p class="footer-logo-text">Grupo Magnet</p>
+        </div>
+        <p class="footer-tagline">Servicio 360° · Infinitas soluciones</p>
+        <div class="footer-socials" role="list" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/reformasgrupomagnet" target="_blank" rel="noopener noreferrer" class="footer-social-link" role="listitem" aria-label="Instagram (ventana nueva)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/Reformas-Grupo-Magnet-61553051396252" target="_blank" rel="noopener noreferrer" class="footer-social-link" role="listitem" aria-label="Facebook (ventana nueva)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Servicios -->
+      <div>
+        <h3 class="footer-col-title">Servicios</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="reformas-integrales.html">Reformas integrales</a></li>
+          <li><a href="banos.html">Baños</a></li>
+          <li><a href="cocinas.html">Cocinas</a></li>
+          <li><a href="oficinas.html">Oficinas y locales</a></li>
+        </ul>
+      </div>
+
+      <!-- Oficinas -->
+      <div>
+        <h3 class="footer-col-title">Oficinas</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="../nosotros.html#oficinas">Barcelona</a></li>
+          <li><a href="../nosotros.html#oficinas">Gavà</a></li>
+          <li><a href="../nosotros.html#oficinas">Valencia</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h3 class="footer-col-title">Legal</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="../aviso-legal.html">Aviso legal</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 Grupo Magnet · Todos los derechos reservados</p>
+      <p class="footer-copyright">
+        <a href="tel:936940382">936 940 382</a>
+        &nbsp;·&nbsp;
+        <a href="#hero">Volver arriba ↑</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ── Scripts ── -->
+<script src="../js/main.js" defer></script>
+<script src="../js/gallery.js" defer></script>
+<script src="../js/scroll-animations.js" defer></script>
+
+<!-- Boton flotante WhatsApp - TODO: sustituir 34600000000 por el numero real del cliente -->
+<a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20de%20reforma"
+   class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Escr&iacute;benos por WhatsApp (ventana nueva)">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reformas Grupo Magnet | Reformas Integrales en Barcelona, Gavà y Valencia</title>
+  <meta name="description" content="Empresa de reformas integrales en Barcelona, Gavà y Valencia. Baños, cocinas, pisos y oficinas. Presupuesto gratuito. ⭐5/5 en Google Maps.">
+  <meta property="og:title" content="Reformas Grupo Magnet — Reformas Integrales">
+  <meta property="og:description" content="Expertos en convertir tus sueños de hogar en una realidad tangible. Reformas integrales, baños, cocinas y oficinas en Barcelona, Gavà y Valencia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://reformasgrupomagnet.com">
+  <!-- TODO: substituir per una foto real d'un projecte (1200x630 recomanat) -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&h=630&auto=format&fit=crop&q=80">
+  <link rel="canonical" href="https://reformasgrupomagnet.com">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Dades estructurades: les 3 oficines com a LocalBusiness (SEO local) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://reformasgrupomagnet.com/#barcelona",
+        "name": "Reformas Grupo Magnet — Barcelona",
+        "url": "https://reformasgrupomagnet.com",
+        "logo": "https://reformasgrupomagnet.com/assets/logo-grupo-magnet.png",
+        "telephone": "+34936940382",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Carrer de Mallorca, 103",
+          "postalCode": "08029",
+          "addressLocality": "Barcelona",
+          "addressCountry": "ES"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5",
+          "reviewCount": "36"
+        },
+        "sameAs": [
+          "https://www.instagram.com/reformasgrupomagnet",
+          "https://www.facebook.com/Reformas-Grupo-Magnet-61553051396252"
+        ]
+      },
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://reformasgrupomagnet.com/#gava",
+        "name": "Reformas Grupo Magnet — Gavà",
+        "url": "https://reformasgrupomagnet.com",
+        "logo": "https://reformasgrupomagnet.com/assets/logo-grupo-magnet.png",
+        "telephone": "+34936940872",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Carrer de la Mare de Déu de Montserrat, 32, local",
+          "postalCode": "08850",
+          "addressLocality": "Gavà",
+          "addressCountry": "ES"
+        }
+      },
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://reformasgrupomagnet.com/#valencia",
+        "name": "Reformas Grupo Magnet — Valencia",
+        "url": "https://reformasgrupomagnet.com",
+        "logo": "https://reformasgrupomagnet.com/assets/logo-grupo-magnet.png",
+        "telephone": "+34960730253",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Carrer de l'Historiador Diago, 3",
+          "postalCode": "46007",
+          "addressLocality": "Valencia",
+          "addressCountry": "ES"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Swiper.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://unpkg.com/lenis@1.3.3/dist/lenis.min.js" defer></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     1. NAVEGACIÓN
+     ═══════════════════════════════════════════════════════════ -->
+<nav class="site-nav" aria-label="Navegación principal">
+  <div class="container">
+    <div class="nav-inner">
+
+      <a href="index.html" class="nav-logo" aria-label="Grupo Magnet — inicio">
+        <img src="assets/logo-grupo-magnet.png" width="500" height="500" alt="" class="logo-img">
+        <div class="nav-logo-text">
+          Grupo Magnet
+          <span>Servicio 360°</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li class="nav-item-dropdown">
+          <a href="#servicios">Servicios <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg></a>
+          <ul class="nav-dropdown" role="list">
+            <li><a href="servicios/reformas-integrales.html">Reformas integrales</a></li>
+            <li><a href="servicios/banos.html">Reformas de ba&ntilde;o</a></li>
+            <li><a href="servicios/cocinas.html">Reformas de cocina</a></li>
+            <li><a href="servicios/oficinas.html">Oficinas y locales</a></li>
+          </ul>
+        </li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+
+      <a href="contacto.html" class="btn btn-primary nav-cta">Pide presupuesto</a>
+
+      <button class="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu" role="dialog" aria-label="Menú móvil">
+  <a href="index.html" class="active">Inicio</a>
+  <a href="#servicios">Servicios</a>
+  <div class="mobile-submenu">
+    <a href="servicios/reformas-integrales.html">Reformas integrales</a>
+    <a href="servicios/banos.html">Ba&ntilde;os</a>
+    <a href="servicios/cocinas.html">Cocinas</a>
+    <a href="servicios/oficinas.html">Oficinas y locales</a>
+  </div>
+  <a href="galeria.html">Galería</a>
+  <a href="nosotros.html">Nosotros</a>
+  <a href="contacto.html">Contacto</a>
+  <a href="contacto.html" class="btn btn-primary">Pide presupuesto</a>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     2. HERO
+     ═══════════════════════════════════════════════════════════ -->
+<section id="hero" class="hero" aria-label="Portada">
+
+  <div class="hero-bg">
+    <!-- FOTO REAL PENDENT: Interior reformado de alta calidad -->
+    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1920&auto=format&fit=crop&q=85" fetchpriority="high" width="1920" height="1280" alt="Interior reformado de alta calidad">
+  </div>
+
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-content container">
+    <p class="hero-location-badge hero-animate">Barcelona · Gavà · Valencia</p>
+
+    <h1 class="hero-title hero-animate">
+      Convertimos tus sueños de hogar en una realidad tangible
+    </h1>
+
+    <p class="hero-subtitle hero-animate">
+      Reformas integrales, baños, cocinas y oficinas.
+      Tres oficinas. Un equipo. Servicio 360°.
+    </p>
+
+    <div class="hero-actions hero-animate">
+      <a href="contacto.html" class="btn btn-primary btn-pulse">Pide presupuesto gratuito</a>
+      <a href="galeria.html" class="btn btn-outline">Ver galería</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll scroll-arrow" aria-hidden="true">
+    <span>Descubre</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     3. STATS / CREDENCIALES
+     ═══════════════════════════════════════════════════════════ -->
+<section class="stats-section" aria-label="Cifras clave">
+  <div class="container">
+    <div class="stats-grid reveal-group">
+
+      <div class="stat-item reveal">
+        <div class="stat-number-wrap">
+          +<span class="stat-number" data-target="500" data-suffix="">500</span>
+        </div>
+        <p class="stat-label">Reformas completadas</p>
+      </div>
+
+      <div class="stat-item reveal">
+        <div class="stat-number-wrap">
+          +<span class="stat-number" data-target="15" data-suffix="">15</span> años
+        </div>
+        <p class="stat-label">de experiencia en el sector</p>
+      </div>
+
+      <div class="stat-item reveal">
+        <div class="stat-number-wrap">
+          <span class="stat-number" data-target="5" data-suffix="★" data-reviews="rating-stat">5★</span>
+        </div>
+        <p class="stat-label">Valoración en Google Maps · <span data-reviews="count">36</span> reseñas</p>
+      </div>
+
+      <div class="stat-item reveal">
+        <div class="stat-number-wrap">
+          <span class="stat-number" data-target="3" data-suffix="">3</span>
+        </div>
+        <p class="stat-label">Oficinas en Cataluña y Valencia</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     4. ANTES / DESPUÉS — la prova visual, al principi
+     ═══════════════════════════════════════════════════════════ -->
+<section class="gallery-section" aria-label="Antes y después">
+  <div class="container">
+
+    <header class="section-header">
+      <span class="section-label">Antes y después</span>
+      <h2 class="section-title">El cambio habla por nosotros</h2>
+      <p class="section-subtitle reveal">Arrastra el comparador y mira la transformación</p>
+    </header>
+
+    <div class="ba-wrapper ba-wrapper--wide reveal">
+      <div class="ba-project" id="ba-project-home">
+        <div class="ba-slider" role="img" aria-label="Comparación antes y después: Reforma de baño">
+          <div class="ba-before">
+            <span class="ba-label">Antes</span>
+            <!-- FOTO REAL PENDENT: Baño antiguo antes de la reforma -->
+            <img src="https://images.unsplash.com/photo-1620626011761-996317702519?w=1080&auto=format&fit=crop&q=80" width="1080" height="720" alt="Baño antiguo antes de la reforma" loading="lazy">
+          </div>
+          <div class="ba-after">
+            <span class="ba-label">Después</span>
+            <!-- FOTO REAL PENDENT: Baño moderno reformado -->
+            <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1080&auto=format&fit=crop&q=80" width="1080" height="720" alt="Baño moderno reformado" loading="lazy">
+          </div>
+          <div class="ba-divider" aria-hidden="true"></div>
+          <div class="ba-handle" aria-label="Mueve para comparar" role="slider" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-more reveal">
+        <a href="galeria.html" class="btn btn-outline-dark">
+          Ver más transformaciones
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     5. SERVICIOS
+     ═══════════════════════════════════════════════════════════ -->
+<section id="servicios" class="services-section" aria-label="Servicios">
+  <div class="container">
+
+    <header class="section-header">
+      <span class="section-label">Qué hacemos</span>
+      <h2 class="section-title">Nuestros servicios</h2>
+      <p class="section-subtitle reveal">De la idea a la realidad — gestionamos todo el proceso</p>
+    </header>
+
+    <div class="services-grid reveal-group">
+
+      <!-- Reformas integrales -->
+      <article class="service-card">
+        <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        <h3 class="service-title">Reformas Integrales</h3>
+        <div class="card-accent-line"></div>
+        <p class="service-desc">Transformamos por completo tu piso o vivienda. Del proyecto a la llave en mano, con acabados premium y plazos garantizados.</p>
+        <a href="servicios/reformas-integrales.html" class="service-link">
+          Saber más
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <!-- Baños -->
+      <article class="service-card">
+        <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 6h18M9 6V4m6 2V4M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10"/>
+        </svg>
+        <h3 class="service-title">Reformas de Baño</h3>
+        <div class="card-accent-line"></div>
+        <p class="service-desc">Rediseñamos cada baño para combinar funcionalidad y elegancia. Materiales de calidad y diseño adaptado a tu estilo de vida.</p>
+        <a href="servicios/banos.html" class="service-link">
+          Saber más
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <!-- Cocinas -->
+      <article class="service-card">
+        <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 001.357 2.059l.537.219a2.25 2.25 0 01.338 4.002l-3.374 2.06A2.25 2.25 0 0111 19.5H7.5a2.25 2.25 0 01-1.12-.298L3 17.5m18-2.5H3"/>
+        </svg>
+        <h3 class="service-title">Reformas de Cocina</h3>
+        <div class="card-accent-line"></div>
+        <p class="service-desc">Cocinas a medida que transforman la experiencia culinaria. Muebles, electrodomésticos, iluminación y acabados totalmente integrados.</p>
+        <a href="servicios/cocinas.html" class="service-link">
+          Saber más
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+      <!-- Oficinas -->
+      <article class="service-card">
+        <svg class="service-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/>
+        </svg>
+        <h3 class="service-title">Oficinas y Locales</h3>
+        <div class="card-accent-line"></div>
+        <p class="service-desc">Espacios de trabajo que inspiran productividad. Reformas comerciales para oficinas, locales y establecimientos de todo tipo.</p>
+        <a href="servicios/oficinas.html" class="service-link">
+          Saber más
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     6. FRANJA SERVICIO 360° — el concepte del logo, explicat
+     ═══════════════════════════════════════════════════════════ -->
+<section class="servicio360-band" aria-label="Servicio 360">
+  <div class="container servicio360-inner">
+    <p class="servicio360-title">Servicio 360°</p>
+    <p class="servicio360-text">Proyecto, licencias, obra y garantía: un único interlocutor de principio a fin. Infinitas soluciones, cero preocupaciones.</p>
+    <a href="nosotros.html" class="btn btn-outline">
+      Así trabajamos
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     7. POR QUÉ NOSOTROS (breve)
+     ═══════════════════════════════════════════════════════════ -->
+<section class="about-section" aria-label="Por qué nosotros">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-image reveal">
+        <!-- FOTO REAL PENDENT: Profesionales de Grupo Magnet trabajando en una reforma -->
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&auto=format&fit=crop&q=85" width="800" height="533" alt="Profesionales de Grupo Magnet trabajando en una reforma" loading="lazy">
+      </div>
+
+      <div class="about-content reveal">
+        <span class="section-label">Nuestro compromiso</span>
+        <h2 class="section-title">
+          Tres amigos. Una pasión. Resultados perfectos.
+        </h2>
+        <p class="about-text">
+          Grupo Magnet nació de la unión de tres profesionales apasionados por la transformación de espacios. ¿Nuestro secreto? Tratamos cada reforma como si fuera nuestra propia casa.
+        </p>
+
+        <ul class="about-features" role="list">
+          <li class="about-feature">
+            <div class="feature-check" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>Presupuesto gratuito y sin compromiso</span>
+          </li>
+          <li class="about-feature">
+            <div class="feature-check" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>Plazos garantizados por escrito</span>
+          </li>
+          <li class="about-feature">
+            <div class="feature-check" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>Materiales de primera calidad</span>
+          </li>
+          <li class="about-feature">
+            <div class="feature-check" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <span>Servicio postobra incluido</span>
+          </li>
+        </ul>
+
+        <a href="nosotros.html" class="btn btn-outline-dark">
+          Conócenos mejor
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     8. OPINIONES DE CLIENTES
+     ═══════════════════════════════════════════════════════════ -->
+<section id="opiniones" class="testimonials-section" aria-label="Opiniones de clientes">
+  <div class="quote-bg" aria-hidden="true">"</div>
+  <div class="container">
+
+    <header class="section-header">
+      <span class="section-label">5★ Google Maps</span>
+      <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+      <p class="section-subtitle reveal"><span data-reviews="rating">5</span>★ de valoración en Google Maps · <span data-reviews="count">36</span> reseñas</p>
+    </header>
+
+    <div class="swiper swiper-testimonials reveal">
+      <div class="swiper-wrapper">
+
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar" aria-hidden="true">MG</div>
+              <div class="testimonial-meta">
+                <p class="testimonial-name">María G.</p>
+                <p class="testimonial-location">Barcelona, Eixample</p>
+              </div>
+            </div>
+            <div class="testimonial-stars" aria-label="5 estrellas">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="testimonial-text">"Reformamos el baño completo y el resultado superó todas las expectativas. Plazos cumplidos al 100% y el precio final fue exactamente el presupuestado. Muy recomendable."</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar" aria-hidden="true">JT</div>
+              <div class="testimonial-meta">
+                <p class="testimonial-name">Jordi T.</p>
+                <p class="testimonial-location">Gavà</p>
+              </div>
+            </div>
+            <div class="testimonial-stars" aria-label="5 estrellas">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="testimonial-text">"Reforma integral del piso. Equipo muy profesional y amable. Gestionaron todos los permisos y nos mantuvieron al día durante todo el proceso. El resultado es espectacular."</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar" aria-hidden="true">AM</div>
+              <div class="testimonial-meta">
+                <p class="testimonial-name">Ana M.</p>
+                <p class="testimonial-location">Barcelona, Sarrià</p>
+              </div>
+            </div>
+            <div class="testimonial-stars" aria-label="5 estrellas">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="testimonial-text">"Reforma de cocina y salón en tiempo récord. Sin sorpresas en el presupuesto y con acabados de lujo. Repetiríamos sin dudarlo."</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar" aria-hidden="true">RP</div>
+              <div class="testimonial-meta">
+                <p class="testimonial-name">Roberto P.</p>
+                <p class="testimonial-location">Valencia</p>
+              </div>
+            </div>
+            <div class="testimonial-stars" aria-label="5 estrellas">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="testimonial-text">"Reforma de local comercial. Entendieron perfectamente nuestra visión y el resultado es exactamente lo que queríamos. Servicio excelente de principio a fin."</p>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar" aria-hidden="true">NB</div>
+              <div class="testimonial-meta">
+                <p class="testimonial-name">Núria B.</p>
+                <p class="testimonial-location">Sant Cugat</p>
+              </div>
+            </div>
+            <div class="testimonial-stars" aria-label="5 estrellas">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <p class="testimonial-text">"El mejor equipo de reformas con el que he trabajado. Puntuales, limpios, respetuosos y con un resultado final inmejorable. 100% recomendable."</p>
+          </div>
+        </div>
+
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <div class="testimonials-google reveal">
+      <a href="https://www.google.com/maps/search/?api=1&query=Reformas+Grupo+Magnet+Barcelona" target="_blank" rel="noopener noreferrer" aria-label="Ver todas las reseñas en Google Maps (se abre en una ventana nueva)">
+        <!-- Icono Google -->
+        <svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        Ver todas las reseñas en Google Maps
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     9. PREGUNTAS FRECUENTES
+     ═══════════════════════════════════════════════════════════ -->
+<section class="faq-section" aria-label="Preguntas frecuentes">
+  <div class="container">
+
+    <header class="section-header">
+      <span class="section-label">Resolvemos tus dudas</span>
+      <h2 class="section-title">Preguntas frecuentes</h2>
+    </header>
+
+    <div class="faq-list">
+
+      <details class="faq-item reveal">
+        <summary>¿El presupuesto es realmente cerrado?</summary>
+        <p>Sí. Antes de empezar la obra firmamos un presupuesto con precio fijo y calendario por escrito. Si durante la obra tú no cambias el proyecto, el precio no cambia. Sin extras sorpresa al final.</p>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>¿Cuánto dura una reforma?</summary>
+        <p>Depende del alcance: un baño suele estar listo en 2-3 semanas, una cocina en 3-4 y una reforma integral en 8-12 semanas. Te damos el plazo exacto por escrito antes de empezar, y lo garantizamos.</p>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>¿Quién gestiona los permisos y licencias?</summary>
+        <p>Nosotros. Nos encargamos de todo el papeleo: licencia de obras, permisos de la comunidad de vecinos y trámites municipales. Tú no tienes que mover un dedo.</p>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>¿Qué garantía tiene la reforma?</summary>
+        <p>Todas nuestras reformas incluyen servicio postobra: si algo necesita un ajuste después de la entrega, volvemos y lo solucionamos. Además de las garantías legales de materiales e instalaciones.</p>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>¿Puedo seguir viviendo en casa durante la obra?</summary>
+        <p>En reformas parciales (baño o cocina), normalmente sí: aislamos la zona de trabajo y dejamos todo limpio cada día. En reformas integrales suele ser recomendable buscar alojamiento temporal, y te ayudamos a planificarlo.</p>
+      </details>
+
+      <details class="faq-item reveal">
+        <summary>¿Cómo se organizan los pagos?</summary>
+        <p>Por fases de obra completadas, nunca todo por adelantado. Acordamos el calendario de pagos contigo al firmar el presupuesto, vinculado al avance real de la reforma.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     10. CTA FINAL → CONTACTO
+     ═══════════════════════════════════════════════════════════ -->
+<section class="cta-band" aria-label="Pide presupuesto">
+  <div class="container">
+    <header class="section-header">
+      <span class="section-label">¿Empezamos?</span>
+      <h2 class="section-title">¿Listo para transformar tu espacio?</h2>
+      <p class="section-subtitle reveal">Pídenos un presupuesto gratuito. Respondemos en menos de 24 horas.</p>
+    </header>
+    <a href="contacto.html" class="btn btn-primary">
+      Pide presupuesto gratuito
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     11. FOOTER
+     ═══════════════════════════════════════════════════════════ -->
+<footer class="site-footer" aria-label="Pie de página">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Marca -->
+      <div>
+        <div class="footer-logo-img">
+          <img src="assets/logo-grupo-magnet.png" width="500" height="500" alt="" class="logo-img footer-logo">
+          <p class="footer-logo-text">Grupo Magnet</p>
+        </div>
+        <p class="footer-tagline">Servicio 360° · Infinitas soluciones</p>
+        <div class="footer-socials" role="list" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/reformasgrupomagnet" target="_blank" rel="noopener noreferrer" class="footer-social-link" role="listitem" aria-label="Instagram (ventana nueva)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.facebook.com/Reformas-Grupo-Magnet-61553051396252" target="_blank" rel="noopener noreferrer" class="footer-social-link" role="listitem" aria-label="Facebook (ventana nueva)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Servicios -->
+      <div>
+        <h3 class="footer-col-title">Servicios</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="servicios/reformas-integrales.html">Reformas integrales</a></li>
+          <li><a href="servicios/banos.html">Baños</a></li>
+          <li><a href="servicios/cocinas.html">Cocinas</a></li>
+          <li><a href="servicios/oficinas.html">Oficinas y locales</a></li>
+        </ul>
+      </div>
+
+      <!-- Oficinas -->
+      <div>
+        <h3 class="footer-col-title">Oficinas</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="nosotros.html#oficinas">Barcelona</a></li>
+          <li><a href="nosotros.html#oficinas">Gavà</a></li>
+          <li><a href="nosotros.html#oficinas">Valencia</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h3 class="footer-col-title">Legal</h3>
+        <ul class="footer-links" role="list">
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 Grupo Magnet · Todos los derechos reservados</p>
+      <p class="footer-copyright">
+        <a href="tel:936940382">936 940 382</a>
+        &nbsp;·&nbsp;
+        <a href="#hero">Volver arriba ↑</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ── Scripts ── -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/gallery.js" defer></script>
+<script src="js/scroll-animations.js" defer></script>
+
+<!-- Boton flotante WhatsApp - TODO: sustituir 34600000000 por el numero real del cliente -->
+<a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20de%20reforma"
+   class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Escr&iacute;benos por WhatsApp (ventana nueva)">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
