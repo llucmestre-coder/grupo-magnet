@@ -95,7 +95,10 @@ punt de vista** — és el que fa creïble el comparador.
 Cerca aquests marcadors al codi:
 
 - `FOTO REAL PENDENT` — totes les imatges (vegeu inventari).
-- `34600000000` — número de WhatsApp placeholder del botó flotant (a les 8 pàgines).
+- Botó flotant de contacte: PROVISIONAL amb trucada (`tel:+34936940382`) perquè
+  el client encara no ha confirmat el seu número de WhatsApp. Quan el doni,
+  restaurar l'enllaç `wa.me` i la icona de WhatsApp originals (historial de git)
+  a les 8 pàgines.
 - `[RAZÓN SOCIAL...]`, `[NIF]`, `[EMAIL...]`, `[FECHA]` — camps de les 3 pàgines legals.
 - `formspree.io/f/XXXXXXXX` — activació del formulari (instruccions al comentari
   de `contacto.html` i a `js/main.js`).
