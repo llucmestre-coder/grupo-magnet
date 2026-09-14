@@ -134,12 +134,19 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentIndex   = 0;
     let lastFocused    = null;
 
+    /* El texto del pie viene de data-caption (castellano, el idioma base)
+       y pasa por I18N.t() para salir traducido si el visitante está en
+       catalán o inglés — igual que cualquier otro texto pintado por JS. */
+    function pieDeFoto(item) {
+      const base = item.dataset.caption || '';
+      return window.I18N ? I18N.t(base) : base;
+    }
+
     function openLightbox(index) {
       currentIndex = index;
       const item   = galleryItems[index];
       const img    = item.querySelector('img');
       const ph     = item.querySelector('.img-placeholder');
-      const cap    = item.dataset.caption || '';
 
       if (lightboxImg) {
         lightboxImg.style.display = 'block';
@@ -149,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      if (lightboxCap) lightboxCap.textContent = cap;
+      if (lightboxCap) lightboxCap.textContent = pieDeFoto(item);
 
       if (!lightbox.classList.contains('open')) {
         lastFocused = document.activeElement;
@@ -194,6 +201,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape')      closeLightbox();
       if (e.key === 'ArrowLeft')   navigate(-1);
       if (e.key === 'ArrowRight')  navigate(1);
+    });
+
+    /* Si se cambia de idioma con el visor abierto, el pie se repinta */
+    document.addEventListener('idioma-canviat', () => {
+      if (!lightbox.classList.contains('open')) return;
+      if (lightboxCap) lightboxCap.textContent = pieDeFoto(galleryItems[currentIndex]);
     });
   })();
 

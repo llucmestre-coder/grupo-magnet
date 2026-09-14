@@ -342,6 +342,102 @@ button {
 }
 
 /* ── ═══════════════════════════════════════
+   TRIA D'IDIOMA — català · castellà · anglès
+   ═══════════════════════════════════════ ──
+   El desplegable NOMÉS existeix si el JS ha arrencat: js/i18n.js posa la
+   classe te-js al <html> des del <head>. Sense JS la web és en castellà
+   (l'idioma base) i no hi ha res a triar.
+
+   Estil: mateix contorn blanc translúcid i el mateix radi que la resta
+   de controls de la barra (nav-cta, nav-hamburger), perquè es llegeixin
+   com una sola família. El panell surt en --color-primary (el mateix
+   fons fosc que .scrolled i .mobile-menu) amb el punt de l'idioma actiu
+   en --color-accent, l'únic color que la pauta reserva per a interacció
+   sobre fons fosc. */
+.tria-idioma { display: none; }
+.te-js .tria-idioma { display: block; }
+
+.tria-idioma-boto {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.65rem;
+  font-family: var(--font-body); font-size: var(--text-xs); font-weight: 600;
+  color: var(--color-text-white); cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.tria-idioma-boto:hover,
+.tria-idioma-boto[aria-expanded='true'] { border-color: rgba(255, 255, 255, 0.75); }
+.tria-idioma-boto svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+.tria-idioma-punta { width: 10px !important; height: 10px !important; opacity: 0.7; transition: transform 0.2s ease; }
+.tria-idioma-boto[aria-expanded='true'] .tria-idioma-punta { transform: rotate(180deg); }
+
+.tria-idioma-menu {
+  position: absolute; top: calc(100% + 0.6rem); right: 0; z-index: 1200;
+  min-width: 10rem;
+  margin: 0; padding: 0.35rem; list-style: none;
+  background: var(--color-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px var(--color-shadow);
+}
+.tria-idioma-menu button {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  width: 100%; min-height: 44px;
+  background: none; border: 0; border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-body); font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.8); text-align: left; cursor: pointer;
+}
+.tria-idioma-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+.tria-idioma-menu button[aria-current='true'] { font-weight: 700; color: var(--color-text-white); }
+
+/* El punt de l'idioma actiu es dibuixa amb CSS: cap caràcter que un
+   lector de pantalla hagi de llegir. Ja ho diu l'aria-current. */
+.tria-idioma-menu button[aria-current='true']::after {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--color-accent); flex: none;
+}
+
+/* Variant desktop (amb desplegable): es queda a la barra a partir de
+   769px. A mòbil, l'idioma es tria des del menú de calaix. */
+.tria-idioma--desktop { position: relative; flex: none; }
+@media (max-width: 768px) {
+  .tria-idioma--desktop { display: none; }
+}
+
+/* Variant de les pàgines legals: no tenen menú de calaix propi, així
+   que aquest control es queda visible a tots els amples. */
+.tria-idioma--legal { position: relative; flex: none; }
+
+/* Variant mòbil (dins del calaix): tres opcions a la vista, sense botó
+   ni desplegable — hi ha espai de sobra dins del mobile-menu. */
+.te-js .tria-idioma--mobil {
+  display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;
+}
+.tria-idioma--mobil button {
+  min-width: 44px; min-height: 44px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1.1rem;
+  font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600;
+  color: rgba(255, 255, 255, 0.8); cursor: pointer;
+}
+.tria-idioma--mobil button[aria-current='true'] {
+  border-color: var(--color-accent);
+  color: var(--color-text-white);
+}
+
+/* Mentre el diccionari no ha arribat, la pàgina encara diu el que diu
+   l'HTML: castellà. Per a qui la va deixar en català o en anglès això
+   seria un parpelleig d'un idioma que no ha demanat. js/i18n.js posa la
+   classe des del <head> i la treu en acabar; si traduccions.js no
+   carregués, la treu igualment al segon i mig. */
+.i18n-pendent body { opacity: 0; }
+
+/* ── ═══════════════════════════════════════
    HERO
    ═══════════════════════════════════════ ── */
 .hero {

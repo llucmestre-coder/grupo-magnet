@@ -12,6 +12,20 @@
   <!-- TODO: substituir per una foto real d'un projecte (1200x630 recomanat) -->
   <meta property="og:image" content="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&h=630&auto=format&fit=crop&q=80">
   <link rel="canonical" href="https://reformasgrupomagnet.com">
+
+  <!-- ---------- Idiomas -----------------------------------------------
+       La página está escrita en español y es el español el que indexa
+       Google. El catalán y el inglés los pone js/i18n.js sobre la misma
+       página; ?lang=ca y ?lang=en existen para poder pasar un enlace a
+       alguien ya en su idioma.
+       Este script va en el <head> y no al final: tiene que llegar antes
+       de que se pinte nada, o el desplegable de idioma parpadearía. -->
+  <link rel="alternate" hreflang="ca" href="https://reformasgrupomagnet.com/?lang=ca">
+  <link rel="alternate" hreflang="es" href="https://reformasgrupomagnet.com">
+  <link rel="alternate" hreflang="en" href="https://reformasgrupomagnet.com/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://reformasgrupomagnet.com">
+  <script src="js/i18n.js"></script>
+
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
   <!-- Dades estructurades: les 3 oficines com a LocalBusiness (SEO local) -->
@@ -135,6 +149,25 @@
 
       <a href="contacto.html" class="btn btn-primary nav-cta">Pide presupuesto</a>
 
+      <!-- Desplegable de idioma. NOMÉS existe si el JS ha arrancado
+           (js/i18n.js pone la clase te-js desde el <head>). Se oculta en
+           móvil (≤768px): ahí el idioma se elige desde el menú móvil. -->
+      <div class="tria-idioma tria-idioma--desktop" data-idioma-tria>
+        <button class="tria-idioma-boto" type="button" data-idioma-boto
+                aria-expanded="false" aria-haspopup="true"
+                aria-label="Idioma de la página">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.92 8ZM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96ZM4.26 14a7.85 7.85 0 0 1 0-4h3.38a16.6 16.6 0 0 0-.14 2c0 .68.06 1.34.14 2Zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.08 16Zm2.95-8H5.08a7.99 7.99 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.03 8ZM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96ZM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2Zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56ZM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38a7.85 7.85 0 0 1 0 4Z"/></svg>
+          <span data-idioma-actual data-sense-traduir>ES</span>
+          <svg class="tria-idioma-punta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15 6 9h12z"/></svg>
+        </button>
+        <!-- Cada idioma se dice como se dice a sí mismo, no traducido. -->
+        <ul class="tria-idioma-menu" data-idioma-menu data-sense-traduir hidden>
+          <li><button type="button" data-idioma-opcio="ca" lang="ca">Català</button></li>
+          <li><button type="button" data-idioma-opcio="es" lang="es">Castellano</button></li>
+          <li><button type="button" data-idioma-opcio="en" lang="en">English</button></li>
+        </ul>
+      </div>
+
       <button class="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -156,6 +189,15 @@
   <a href="galeria.html">Galería</a>
   <a href="nosotros.html">Nosotros</a>
   <a href="contacto.html">Contacto</a>
+
+  <!-- Variante móvil de la tría de idioma: tres opciones a la vista, sin
+       botón desplegable (hay espacio de sobra en el calaix). -->
+  <div class="tria-idioma tria-idioma--mobil" data-idioma-tria data-sense-traduir>
+    <button type="button" data-idioma-opcio="ca" lang="ca">Català</button>
+    <button type="button" data-idioma-opcio="es" lang="es">Castellano</button>
+    <button type="button" data-idioma-opcio="en" lang="en">English</button>
+  </div>
+
   <a href="contacto.html" class="btn btn-primary">Pide presupuesto</a>
 </div>
 
@@ -466,7 +508,8 @@
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </div>
-            <p class="testimonial-text">"Estoy muy satisfecho con el trabajo realizado por todo el equipo. El presupuesto que me enviaron para la reforma de mi cocina era ajustado, por eso los contraté. Pero cuando vi el resultado todavía me pareció más ajustado. Contaré con ellos para reformar los dos lavabos de mi piso. ¡Gracias por todo!"</p>
+            <p class="testimonial-text" lang="es" data-idioma-original="es">"Estoy muy satisfecho con el trabajo realizado por todo el equipo. El presupuesto que me enviaron para la reforma de mi cocina era ajustado, por eso los contraté. Pero cuando vi el resultado todavía me pareció más ajustado. Contaré con ellos para reformar los dos lavabos de mi piso. ¡Gracias por todo!"</p>
+            <p class="testimonial-translated" data-nomes-idioma="ca en">Traducción de la reseña original en español</p>
           </div>
         </div>
 
@@ -486,7 +529,8 @@
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </div>
-            <p class="testimonial-text">"Necesitaba una reforma integral de mi cuarto de baño. Contacté con ellos y se ocuparon de todo: fontanería, electricidad, suelo y azulejos. Es una tranquilidad saber que estás en manos de profesionales que hacen tan bien su trabajo. ¡Sin duda volvería a contar con ellos si necesito otra obra en mi casa!"</p>
+            <p class="testimonial-text" lang="es" data-idioma-original="es">"Necesitaba una reforma integral de mi cuarto de baño. Contacté con ellos y se ocuparon de todo: fontanería, electricidad, suelo y azulejos. Es una tranquilidad saber que estás en manos de profesionales que hacen tan bien su trabajo. ¡Sin duda volvería a contar con ellos si necesito otra obra en mi casa!"</p>
+            <p class="testimonial-translated" data-nomes-idioma="ca en">Traducción de la reseña original en español</p>
           </div>
         </div>
 
@@ -506,7 +550,8 @@
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </div>
-            <p class="testimonial-text">"Hicimos una reforma integral de un piso que tenemos mi pareja y yo porque teníamos muy buenas referencias de ellos, y estamos muy satisfechos con el resultado. Los recomendamos a todos nuestros familiares y amigos."</p>
+            <p class="testimonial-text" lang="es" data-idioma-original="es">"Hicimos una reforma integral de un piso que tenemos mi pareja y yo porque teníamos muy buenas referencias de ellos, y estamos muy satisfechos con el resultado. Los recomendamos a todos nuestros familiares y amigos."</p>
+            <p class="testimonial-translated" data-nomes-idioma="ca en">Traducción de la reseña original en español</p>
           </div>
         </div>
 
@@ -526,7 +571,8 @@
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </div>
-            <p class="testimonial-text">"Los conocí porque un familiar mío me los recomendó y, sin duda, han cumplido con las expectativas. La obra de mis dos cuartos de baño ha quedado perfecta, ya que tienen muy buen gusto y son muy perfeccionistas. ¡Muy recomendables!"</p>
+            <p class="testimonial-text" lang="es" data-idioma-original="es">"Los conocí porque un familiar mío me los recomendó y, sin duda, han cumplido con las expectativas. La obra de mis dos cuartos de baño ha quedado perfecta, ya que tienen muy buen gusto y son muy perfeccionistas. ¡Muy recomendables!"</p>
+            <p class="testimonial-translated" data-nomes-idioma="ca en">Traducción de la reseña original en español</p>
           </div>
         </div>
 
@@ -546,7 +592,8 @@
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </div>
-            <p class="testimonial-text">"Súper recomendable. Alquilé un local y necesitaba unas reformas específicas y un poco complejas. Me hicieron presupuesto y encajó perfectamente, quedó todo perfecto. Sin duda volveré a contactar con ellos. ¡Mil gracias!"</p>
+            <p class="testimonial-text" lang="es" data-idioma-original="es">"Súper recomendable. Alquilé un local y necesitaba unas reformas específicas y un poco complejas. Me hicieron presupuesto y encajó perfectamente, quedó todo perfecto. Sin duda volveré a contactar con ellos. ¡Mil gracias!"</p>
+            <p class="testimonial-translated" data-nomes-idioma="ca en">Traducción de la reseña original en español</p>
           </div>
         </div>
 
@@ -708,6 +755,7 @@
 
 
 <!-- ── Scripts ── -->
+<script src="js/traduccions.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/gallery.js" defer></script>

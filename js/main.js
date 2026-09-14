@@ -42,7 +42,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ── 3. CountUp animation ── */
+  /* ── 3. CountUp animation ──
+     Els números es formaten amb l'idioma actiu (I18N.bcp): els separadors
+     de milers i decimals no s'escriuen igual en castellà, català i anglès
+     (vegeu recursos-comuns/i18n.js §8.I del playbook). */
+  function localeActual() {
+    return (window.I18N && window.I18N.bcp) || 'es-ES';
+  }
+
   function countUp(el) {
     const target   = parseFloat(el.dataset.target);
     const prefix   = el.dataset.prefix || '';
@@ -52,11 +59,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const start    = performance.now();
 
     function update(now) {
-      const elapsed  = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const ease     = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-      const current  = target * ease;
-      el.textContent = prefix + current.toFixed(decimals) + suffix;
+      const elapsed   = now - start;
+      const progress  = Math.min(elapsed / duration, 1);
+      const ease      = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+      const current   = target * ease;
+      const formateado = current.toLocaleString(localeActual(), {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+      el.textContent = prefix + formateado + suffix;
       if (progress < 1) requestAnimationFrame(update);
     }
     requestAnimationFrame(update);
@@ -121,11 +132,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const phone = form.querySelector('[name="phone"]').value.trim();
 
       if (!name) {
-        showFieldError(form.querySelector('[name="name"]'), 'El nombre es obligatorio');
+        showFieldError(form.querySelector('[name="name"]'), window.I18N ? I18N.t('El nombre es obligatorio') : 'El nombre es obligatorio');
         return;
       }
       if (!phone) {
-        showFieldError(form.querySelector('[name="phone"]'), 'El teléfono es obligatorio');
+        showFieldError(form.querySelector('[name="phone"]'), window.I18N ? I18N.t('El teléfono es obligatorio') : 'El teléfono es obligatorio');
         return;
       }
 
@@ -135,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
          body:new FormData(form), headers:{ Accept:'application/json' } })
          i mostreu el missatge d'èxit al .then() */
       const submitBtn = form.querySelector('.form-submit');
-      submitBtn.textContent = 'Enviando…';
+      submitBtn.textContent = window.I18N ? I18N.t('Enviando…') : 'Enviando…';
       submitBtn.disabled    = true;
 
       setTimeout(() => {
@@ -168,31 +179,50 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ── 7. Valoració de Google (data/reviews.json) ──
      El fitxer l'actualitza automàticament el workflow de GitHub Actions
      (.github/workflows/update-reviews.yml). Si el fetch falla — o la web
-     s'obre en local amb file:// — queden els valors escrits a l'HTML. */
+     s'obre en local amb file:// — queden els valors escrits a l'HTML.
+
+     Els números es repinten amb l'idioma actiu: «4,9» en castellà i català
+     és «4.9» en anglès, i si algun dia el compte de ressenyes passa de mil,
+     el separador també canvia (1.500 / 1,500). Es desa la dada bruta i es
+     torna a formatar en cada canvi d'idioma. */
   (function loadReviews() {
     const targets = document.querySelectorAll('[data-reviews]');
     if (!targets.length || window.location.protocol === 'file:') return;
+
+    let reviewsData = null;
+
+    function pinta() {
+      if (!reviewsData) return;
+      const rating     = Number(reviewsData.rating);
+      const ratingText = rating.toLocaleString(localeActual(), {
+        minimumFractionDigits: Number.isInteger(rating) ? 0 : 1,
+        maximumFractionDigits: 1
+      });
+      const countText  = Number(reviewsData.count).toLocaleString(localeActual());
+
+      targets.forEach(el => {
+        const kind = el.dataset.reviews;
+        if (kind === 'rating') el.textContent = ratingText;
+        if (kind === 'count')  el.textContent = countText;
+        if (kind === 'rating-stat') {
+          /* El comptador (countUp) llegeix data-target quan entra al viewport */
+          el.dataset.target = String(rating);
+          if (!Number.isInteger(rating)) el.dataset.decimals = '1';
+          el.textContent = ratingText + (el.dataset.suffix || '');
+        }
+      });
+    }
 
     fetch('data/reviews.json', { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : null))
       .then(data => {
         if (!data || !data.rating || !data.count) return;
-        const rating     = Number(data.rating);
-        const ratingText = Number.isInteger(rating) ? String(rating) : rating.toFixed(1);
-
-        targets.forEach(el => {
-          const kind = el.dataset.reviews;
-          if (kind === 'rating') el.textContent = ratingText;
-          if (kind === 'count')  el.textContent = String(data.count);
-          if (kind === 'rating-stat') {
-            /* El comptador (countUp) llegeix data-target quan entra al viewport */
-            el.dataset.target = String(rating);
-            if (!Number.isInteger(rating)) el.dataset.decimals = '1';
-            el.textContent = ratingText + (el.dataset.suffix || '');
-          }
-        });
+        reviewsData = data;
+        pinta();
       })
       .catch(() => { /* fallback silenciós: valors de l'HTML */ });
+
+    document.addEventListener('idioma-canviat', pinta);
   })();
 
   /* ── 8. Swiper testimonials ── */
