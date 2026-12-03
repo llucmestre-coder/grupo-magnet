@@ -27,3 +27,6 @@ desktop.ini
 # i quins errors s'han evitat. Aquest repositori es PUBLIC.
 # Detectat a La Masia i tapat als dotze repos alhora.
 CLAUDE.md
+
+# Cache local de wrangler
+.wrangler/

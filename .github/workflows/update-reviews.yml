@@ -1,0 +1,113 @@
+# ════════════════════════════════════════════════════════════════
+# Actualitza la valoració de Google (rating + nombre de ressenyes)
+# dues vegades al dia, consultant la Google Places API.
+#
+# ABANS D'ACTIVAR-LO calen dues coses:
+#
+#   1. PLACE_ID — l'identificador del negoci a Google Maps.
+#      Es troba a: https://developers.google.com/maps/documentation/places/web-service/place-id
+#      (cerca "Reformas Grupo Magnet" al Place ID Finder i copia'l a
+#      la variable PLACE_ID de sota)
+#
+#   2. GOOGLE_API_KEY — clau de Google Cloud amb "Places API" activada.
+#      Es crea a console.cloud.google.com (cal compte amb facturació,
+#      però 2 crides/dia entren de sobres al tram gratuït).
+#      Desa-la al repositori: Settings → Secrets and variables →
+#      Actions → New repository secret → nom: GOOGLE_API_KEY
+#
+# Què fa: si la valoració o el recompte han canviat, actualitza
+# data/reviews.json (que llegeix la web) i el JSON-LD de index.html
+# (que llegeixen els cercadors), i fa commit automàticament.
+# ════════════════════════════════════════════════════════════════
+
+name: Actualitza valoració de Google
+
+on:
+  schedule:
+    - cron: '0 6,18 * * *'   # 6:00 i 18:00 UTC, cada dia
+  workflow_dispatch:          # permet executar-lo a mà des de la pestanya Actions
+
+env:
+  PLACE_ID: 'PENDENT_DE_CONFIGURAR'   # TODO: posar el Place ID real del negoci
+
+jobs:
+  update-reviews:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Consulta Places API i actualitza fitxers
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+
+          const placeId = process.env.PLACE_ID;
+          const apiKey  = process.env.GOOGLE_API_KEY;
+
+          if (!apiKey || placeId === 'PENDENT_DE_CONFIGURAR') {
+            console.error('Falta GOOGLE_API_KEY (secret) o PLACE_ID (env del workflow).');
+            process.exit(1);
+          }
+
+          const url = 'https://maps.googleapis.com/maps/api/place/details/json'
+            + '?place_id=' + encodeURIComponent(placeId)
+            + '&fields=rating,user_ratings_total'
+            + '&key=' + apiKey;
+
+          fetch(url)
+            .then(r => r.json())
+            .then(data => {
+              if (data.status !== 'OK' || !data.result) {
+                console.error('Places API ha respost: ' + data.status, data.error_message || '');
+                process.exit(1);
+              }
+
+              const rating = data.result.rating;
+              const count  = data.result.user_ratings_total;
+              if (typeof rating !== 'number' || typeof count !== 'number') {
+                console.error('Resposta sense rating/user_ratings_total.');
+                process.exit(1);
+              }
+
+              // 1) data/reviews.json — el llegeix la web al navegador
+              const jsonPath = 'data/reviews.json';
+              const current  = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+              if (current.rating === rating && current.count === count) {
+                console.log('Sense canvis: ' + rating + ' / ' + count + ' ressenyes.');
+                return;
+              }
+              fs.writeFileSync(jsonPath, JSON.stringify({
+                rating: rating,
+                count: count,
+                source: 'Google Maps',
+                updated: new Date().toISOString().slice(0, 10)
+              }, null, 2) + '\n');
+
+              // 2) JSON-LD de index.html — el llegeixen els cercadors
+              let html = fs.readFileSync('index.html', 'utf8');
+              html = html.replace(/"ratingValue":\s*"[^"]*"/, '"ratingValue": "' + rating + '"');
+              html = html.replace(/"reviewCount":\s*"[^"]*"/, '"reviewCount": "' + count + '"');
+              fs.writeFileSync('index.html', html);
+
+              console.log('Actualitzat: ' + rating + ' / ' + count + ' ressenyes.');
+            })
+            .catch(err => { console.error(err); process.exit(1); });
+          EOF
+
+      - name: Commit si hi ha canvis
+        run: |
+          if git diff --quiet; then
+            echo "Res a fer commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/reviews.json index.html
+            git commit -m "Actualitza valoració de Google (automàtic)"
+            git push
+          fi
